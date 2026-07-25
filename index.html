@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#6c5ce7">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>PushCall - Качественные звонки</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📞</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Индикатор соединения -->
+    <div id="connection-indicator" class="connection-indicator" style="display: none;">
+        <span class="dot connecting"></span>
+        <span id="connection-text">Подключение...</span>
+    </div>
+
+    <div id="app">
+        <!-- Экран входа -->
+        <div id="auth-screen" class="screen active">
+            <div class="container">
+                <div class="logo">
+                    <span class="logo-icon">📞</span>
+                    <span class="logo-text">PushCall</span>
+                </div>
+                <div class="auth-box">
+                    <h2>Добро пожаловать</h2>
+                    <form id="login-form">
+                        <input type="text" id="login-username" placeholder="Имя пользователя" required autocomplete="username">
+                        <input type="password" id="login-password" placeholder="Пароль" required autocomplete="current-password">
+                        <button type="submit" class="btn-primary">Войти</button>
+                    </form>
+                    <div class="auth-divider">или</div>
+                    <form id="register-form">
+                        <input type="text" id="register-username" placeholder="Новое имя пользователя" required autocomplete="off">
+                        <input type="password" id="register-password" placeholder="Пароль (мин. 4 символа)" required autocomplete="new-password">
+                        <button type="submit" class="btn-secondary">Зарегистрироваться</button>
+                    </form>
+                    <div id="auth-error" class="error-message"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Главный экран -->
+        <div id="main-screen" class="screen">
+            <div class="main-container">
+                <div class="sidebar">
+                    <div class="user-header">
+                        <div class="user-avatar">👤</div>
+                        <div class="user-info">
+                            <span id="current-username" class="username">Пользователь</span>
+                            <span class="status online">🟢 В сети</span>
+                        </div>
+                        <button id="logout-btn" class="logout-btn" title="Выйти">🚪</button>
+                    </div>
+                    
+                    <div class="search-section">
+                        <input type="text" id="search-friend" placeholder="Поиск друзей..." class="search-input">
+                        <button id="add-friend-btn" class="add-btn" title="Добавить друга">➕</button>
+                    </div>
+                    
+                    <div class="friends-list">
+                        <h3>👥 Друзья</h3>
+                        <div id="friends-container"></div>
+                    </div>
+                </div>
+                
+                <div class="call-area">
+                    <div class="call-header">
+                        <h2 id="call-title">Выберите друга для звонка</h2>
+                    </div>
+                    
+                    <div id="call-panel" class="call-panel">
+                        <div class="call-status">
+                            <div id="call-status-text">Готов к звонку</div>
+                        </div>
+                        
+                        <div class="call-controls">
+                            <button id="call-btn" class="call-btn call-start" disabled>
+                                <span class="icon">📞</span>
+                                <span>Позвонить</span>
+                            </button>
+                            <button id="end-call-btn" class="call-btn call-end" style="display: none;">
+                                <span class="icon">📴</span>
+                                <span>Завершить</span>
+                            </button>
+                        </div>
+                        
+                        <div class="audio-controls">
+                            <div class="control-group">
+                                <label>🎤 Входной звук</label>
+                                <select id="input-device" class="device-select">
+                                    <option value="default">По умолчанию</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label>🔊 Выходной звук</label>
+                                <select id="output-device" class="device-select">
+                                    <option value="default">По умолчанию</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label>
+                                    <input type="checkbox" id="noise-suppression" checked>
+                                    🌀 Шумоподавление
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="call-notification" class="call-notification" style="display: none;">
+                        <div class="notification-content">
+                            <div class="notification-icon">🔔</div>
+                            <div id="notification-text">Входящий звонок...</div>
+                            <div class="notification-buttons">
+                                <button id="accept-call" class="btn-accept">✅ Принять</button>
+                                <button id="reject-call" class="btn-reject">❌ Отклонить</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
